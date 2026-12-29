@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10121a"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Creative Studio">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.svg">
+<title>AI Creative Studio</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand"><div class="logo">✦</div><div><b>AI Creative Studio</b><small>استوديو صناعة المحتوى</small></div></div><button id="installBtn" class="ghost">تثبيت التطبيق</button></header>
+<main>
+<section class="welcome"><div><span class="eyebrow">استوديوك الإبداعي</span><h1>حوّل فكرتك إلى محتوى بصري</h1><p>صمّم إعلاناً، جهّز مشاهد فيديو من النص أو الصور، وأضف الحركة والعناوين — مباشرة من جهازك.</p></div><div class="spark">✧</div></section>
+<nav class="tabs"><button class="tab active" data-view="studio">إنشاء محتوى</button><button class="tab" data-view="projects">مشاريعي</button><button class="tab" data-view="settings">الإعدادات</button></nav>
+<section id="studio" class="view active">
+<div class="grid">
+<article class="panel">
+<h2>1. ابدأ بفكرتك</h2>
+<label>اكتب وصف الإعلان أو الفيديو</label>
+<textarea id="prompt" rows="4" placeholder="مثال: إعلان أنيق لعطر فاخر، ألوان ذهبية وسوداء، مع عبارة: عطرك يحكي حضورك..."></textarea>
+<div class="row"><label class="file">＋ إضافة صور أو فيديو<input id="media" type="file" accept="image/*,video/*" multiple></label><span id="fileCount" class="muted">لم تتم إضافة ملفات</span></div>
+<div id="thumbs" class="thumbs"></div>
+<div class="row wrap"><div class="field"><label>نوع المحتوى</label><select id="kind"><option value="ad">صورة إعلانية</option><option value="video">فيديو من الصور والنص</option><option value="motion">مشاهد متحركة من النص</option></select></div><div class="field"><label>المقاس</label><select id="ratio"><option value="portrait">عمودي 9:16</option><option value="square">مربع 1:1</option><option value="landscape">أفقي 16:9</option></select></div></div>
+<div class="row wrap"><div class="field"><label>الستايل</label><select id="style"><option value="luxury">فاخر</option><option value="minimal">بسيط ونظيف</option><option value="bold">جريء وحيوي</option><option value="soft">ناعم</option></select></div><div class="field"><label>مدة الفيديو</label><select id="duration"><option value="10">10 ثوانٍ</option><option value="15" selected>15 ثانية</option><option value="20">20 ثانية</option><option value="30">30 ثانية</option></select></div></div>
+<button id="makeBtn" class="primary full">✦ أنشئ التصميم والمشاهد</button>
+<p class="hint">يحوّل النص إلى مشاهد وعناوين تلقائياً. التوليد الإبداعي الكامل بالذكاء الاصطناعي يحتاج ربط محرك خارجي بمفتاح API.</p>
+</article>
+<article class="panel previewPanel">
+<div class="previewHead"><h2>2. المعاينة</h2><span id="status" class="status">جاهز</span></div>
+<div class="canvasWrap"><canvas id="stage" width="720" height="1280"></canvas></div>
+<div class="controls"><button id="prevScene" class="ghost">السابق</button><span id="sceneLabel">المشهد 0 / 0</span><button id="nextScene" class="ghost">التالي</button></div>
+<div class="row wrap"><button id="exportImage" class="secondary">تصدير PNG</button><button id="exportVideo" class="primary">تصدير فيديو</button></div>
+<div class="progress"><div id="progressBar"></div></div>
+<p id="exportNote" class="hint">التصدير يتم محلياً على جهازك. اترك الصفحة مفتوحة حتى يكتمل.</p>
+</article>
+</div>
+</section>
+<section id="projects" class="view"><article class="panel"><h2>مشاريعي على هذا الجهاز</h2><p class="muted">يتم حفظ سجل المشاريع محلياً في المتصفح. لا تحذف بيانات الموقع إذا أردت الاحتفاظ بها.</p><div id="projectList" class="projectList">لا توجد مشاريع بعد.</div></article></section>
+<section id="settings" class="view"><article class="panel"><h2>الإعدادات والاتصال بالمحركات</h2><p>هذا الإصدار يعمل محلياً لإنشاء التصاميم والمونتاج الأساسي. لإضافة توليد صور أو فيديو حقيقي من الذكاء الاصطناعي، يلزم خادم وسيط آمن أو مزود API.</p><label>عنوان خدمة الذكاء الاصطناعي (اختياري)</label><input id="apiUrl" placeholder="https://your-api.example"><label>مفتاح API (لا تضع مفتاحاً سرياً في نسخة منشورة عامة)</label><input id="apiKey" type="password" placeholder="يُحفظ على هذا الجهاز فقط"><button id="saveSettings" class="secondary full">حفظ الإعدادات</button><div class="notice"><b>تنبيه مهم بشأن «بدون حدود»</b><br>يمكنك إضافة أي عدد من المشاريع والملفات ما دامت مساحة الآيفون تسمح. لكن لا يمكن ضمان توليد AI غير محدود مجاناً؛ محركات التوليد لها حصص أو تكاليف، كما أن ذاكرة Safari تحد من أحجام الفيديو.</div></article></section>
+</main>
+<footer>AI Creative Studio · نسخة أولية قابلة للتوسعة · لا يستخدم Cloudflare</footer>
+<script src="app.js"></script>
+</body></html>
