@@ -36,9 +36,20 @@
 </article>
 </div>
 </section>
+<section id="proEditor" class="view">
+<article class="panel"><h2>محرر الإعلانات الاحترافي — طبقات وحركة</h2>
+<p class="muted">أضف صورة المنتج، حرّك العناصر، عدّل النصوص والأشكال بالسحب المباشر، ثم صدّر صورة أو فيديو متحركاً. المكتبات المفتوحة المصدر تُحمّل عند فتح هذا القسم.</p>
+<div class="proToolbar">
+<label class="file">＋ صورة المنتج<input id="proPhoto" type="file" accept="image/*"></label>
+<button id="proAddTitle" class="ghost">＋ عنوان</button><button id="proAddText" class="ghost">＋ نص</button><button id="proAddShape" class="ghost">＋ شكل</button><button id="proDelete" class="ghost">حذف المحدد</button>
+</div>
+<div class="row wrap"><div class="field"><label>مقاس الإعلان</label><select id="proFormat"><option value="portrait">عمودي 9:16</option><option value="square">مربع 1:1</option><option value="landscape">أفقي 16:9</option></select></div><div class="field"><label>نمط الحركة</label><select id="proPreset"><option value="product">ظهور سينمائي للمنتج</option><option value="spin">دخول ديناميكي</option></select></div><div class="field"><label>مدة الحركة</label><select id="proDuration"><option value="5">5 ثوانٍ</option><option value="8" selected>8 ثوانٍ</option><option value="12">12 ثانية</option></select></div></div>
+<div class="proCanvasWrap"><canvas id="proCanvas" width="720" height="1280"></canvas></div>
+<div class="row wrap"><button id="proAnimate" class="primary">▶ معاينة الحركة</button><button id="proStop" class="ghost">إيقاف</button><button id="proPng" class="secondary">تصدير PNG</button><button id="proVideo" class="primary">تصدير فيديو متحرك</button><span id="proStatus" class="muted">جارٍ تجهيز المحرر…</span></div>
+</article></section>
 <section id="projects" class="view"><article class="panel"><h2>مشاريعي على هذا الجهاز</h2><p class="muted">يتم حفظ سجل المشاريع محلياً في المتصفح. لا تحذف بيانات الموقع إذا أردت الاحتفاظ بها.</p><div id="projectList" class="projectList">لا توجد مشاريع بعد.</div></article></section>
 <section id="settings" class="view"><article class="panel"><h2>الإعدادات والاتصال بالمحركات</h2><p>هذا الإصدار يعمل محلياً لإنشاء التصاميم والمونتاج الأساسي. لإضافة توليد صور أو فيديو حقيقي من الذكاء الاصطناعي، يلزم خادم وسيط آمن أو مزود API.</p><label>عنوان خدمة الذكاء الاصطناعي (اختياري)</label><input id="apiUrl" placeholder="https://your-api.example"><label>مفتاح API (لا تضع مفتاحاً سرياً في نسخة منشورة عامة)</label><input id="apiKey" type="password" placeholder="يُحفظ على هذا الجهاز فقط"><button id="saveSettings" class="secondary full">حفظ الإعدادات</button><div class="notice"><b>تنبيه مهم بشأن «بدون حدود»</b><br>يمكنك إضافة أي عدد من المشاريع والملفات ما دامت مساحة الآيفون تسمح. لكن لا يمكن ضمان توليد AI غير محدود مجاناً؛ محركات التوليد لها حصص أو تكاليف، كما أن ذاكرة Safari تحد من أحجام الفيديو.</div></article></section>
 </main>
 <footer>AI Creative Studio · نسخة أولية قابلة للتوسعة · لا يستخدم Cloudflare</footer>
-<script src="app.js"></script>
+<script src="app.js"></script><script src="editor.js"></script>
 </body></html>
