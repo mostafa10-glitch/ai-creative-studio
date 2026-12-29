@@ -38,3 +38,31 @@ document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelect
 $("saveSettings").onclick=()=>{localStorage.setItem("acs_api_url",$("apiUrl").value);localStorage.setItem("acs_api_key",$("apiKey").value);setStatus("تم حفظ الإعدادات")};
 $("apiUrl").value=localStorage.getItem("acs_api_url")||"";$("apiKey").value=localStorage.getItem("acs_api_key")||"";projectNames=JSON.parse(localStorage.getItem("acs_projects")||"[]");if(projectNames.length)$("projectList").innerHTML=projectNames.map(x=>"<div>✦ "+escapeHtml(x)+"</div>").join("");
 let installPrompt;$("installBtn").onclick=async()=>{if(installPrompt){installPrompt.prompt();installPrompt=null}else alert("على iPhone: افتح الموقع في Safari ثم مشاركة ثم إضافة إلى الشاشة الرئيسية.")};window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e});if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));resizeStage();
+
+/* Prompt-to-image generation via the provider's documented anonymous free endpoint.
+   Provider documentation states one image per 45 seconds per IP. */
+let lastAIGeneration=0;
+$("generateVisual").onclick=async()=>{
+ const raw=$("prompt").value.trim();
+ if(!raw){$("generationStatus").textContent="اكتب وصف المنتج أولاً.";return}
+ const wait=45000-(Date.now()-lastAIGeneration);
+ if(wait>0){$("generationStatus").textContent="انتظر "+Math.ceil(wait/1000)+" ثانية قبل طلب صورة مجانية أخرى.";return}
+ const btn=$("generateVisual");btn.disabled=true;btn.textContent="جارٍ توليد الصورة…";
+ $("generationStatus").textContent="يتم إرسال وصفك إلى محرك توليد الصور؛ قد يستغرق ذلك بعض الوقت.";
+ try{
+  const brief=analyzeBrief(raw),[width,height]=ratioSizes[$("ratio").value];
+  const visualPrompt="Create a premium commercial product advertising photograph, photorealistic studio product photography. Product and concept: "+raw+". Product: "+brief.product+". Art direction: "+$("style").value+" elegant professional campaign, sophisticated lighting, realistic materials, beautiful composition, clean negative space reserved for Arabic typography, high detail. Do not render any text, letters, logos, watermark, labels or typography. Create an actual photographic visual, not a poster mockup.";
+  const url="https://image.pollinations.ai/prompt/"+encodeURIComponent(visualPrompt)+"?width="+Math.min(width,768)+"&height="+Math.min(height,768)+"&nologo=true";
+  const response=await fetch(url,{mode:"cors",cache:"no-store"});
+  if(!response.ok)throw new Error(response.status===402||response.status===429?"وصلت إلى حد الاستخدام المجاني؛ انتظر ثم حاول مجدداً.":"تعذر توليد الصورة (HTTP "+response.status+").");
+  const blob=await response.blob();
+  if(!blob.type.startsWith("image/"))throw new Error("الخدمة لم تُرجع ملف صورة صالحاً.");
+  const objectUrl=URL.createObjectURL(blob);
+  assets=assets.filter(x=>!x.generated);
+  assets.unshift({file:new File([blob],"ai-generated-product.png",{type:blob.type}),url:objectUrl,type:"image",generated:true});
+  const thumb=document.createElement("img");thumb.src=objectUrl;thumb.alt="صورة مولدة بالذكاء الاصطناعي";$("thumbs").prepend(thumb);
+  $("fileCount").textContent=assets.length+" ملف";lastAIGeneration=Date.now();makeScenes();
+  $("generationStatus").textContent="نجح توليد صورة جديدة من وصفك وإضافتها إلى الإعلان. يمكنك الآن تصدير PNG أو فيديو متحرك.";
+ }catch(err){$("generationStatus").textContent="لم يكتمل التوليد: "+err.message+" إذا ظهر خطأ اتصال فقد تكون الخدمة أو سياسة المتصفح تمنع الطلب."}
+ finally{btn.disabled=false;btn.textContent="✧ ولّد صورة المنتج بالذكاء الاصطناعي"}
+};
