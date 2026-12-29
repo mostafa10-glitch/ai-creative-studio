@@ -16,15 +16,15 @@
 <section id="studio" class="view active">
 <div class="grid">
 <article class="panel">
-<h2>1. ابدأ بفكرتك</h2>
+<h2>1. مساعد الذكاء الاصطناعي</h2><p class="aiIntro">حلّل وصفك التسويقي وحوّله إلى عنوان وفوائد ودعوة للشراء، ثم رتّبها في إعلان.</p>
 <label>اكتب وصف الإعلان أو الفيديو</label>
 <textarea id="prompt" rows="4" placeholder="مثال: إعلان أنيق لعطر فاخر، ألوان ذهبية وسوداء، مع عبارة: عطرك يحكي حضورك..."></textarea>
 <div class="row"><label class="file">＋ إضافة صور أو فيديو<input id="media" type="file" accept="image/*,video/*" multiple></label><span id="fileCount" class="muted">لم تتم إضافة ملفات</span></div>
 <div id="thumbs" class="thumbs"></div>
 <div class="row wrap"><div class="field"><label>نوع المحتوى</label><select id="kind"><option value="ad">صورة إعلانية</option><option value="video">فيديو من الصور والنص</option><option value="motion">مشاهد متحركة من النص</option></select></div><div class="field"><label>المقاس</label><select id="ratio"><option value="portrait">عمودي 9:16</option><option value="square">مربع 1:1</option><option value="landscape">أفقي 16:9</option></select></div></div>
 <div class="row wrap"><div class="field"><label>الستايل</label><select id="style"><option value="luxury">فاخر</option><option value="minimal">بسيط ونظيف</option><option value="bold">جريء وحيوي</option><option value="soft">ناعم</option></select></div><div class="field"><label>مدة الفيديو</label><select id="duration"><option value="10">10 ثوانٍ</option><option value="15" selected>15 ثانية</option><option value="20">20 ثانية</option><option value="30">30 ثانية</option></select></div></div>
-<button id="makeBtn" class="primary full">✦ أنشئ التصميم والمشاهد</button>
-<p class="hint">يحوّل النص إلى مشاهد وعناوين تلقائياً. التوليد الإبداعي الكامل بالذكاء الاصطناعي يحتاج ربط محرك خارجي بمفتاح API.</p>
+<button id="makeBtn" class="primary full">✦ حلّل الوصف وأنشئ الإعلان</button><div id="aiResult" class="aiResult" aria-live="polite">ستظهر هنا خلاصة الإعلان بعد تحليل الوصف.</div>
+<p class="hint">يتم هنا تنظيم الوصف محلياً إلى عناصر إعلان. هذا التحليل ليس نموذج توليد AI سحابياً؛ يلزم ربط محرك ذكاء اصطناعي فعلي لإنتاج صور جديدة وفهم لغوي متقدم.</p>
 </article>
 <article class="panel previewPanel">
 <div class="previewHead"><h2>2. المعاينة</h2><span id="status" class="status">جاهز</span></div>
