@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id);
 const canvas=$("stage"),ctx=canvas.getContext("2d");
 let assets=[],scenes=[],sceneIndex=0,projectNames=[],playing=false,raf=0,phase=0,lastFrame=0,exporting=false;
-const imageCache=new Map(),ratioSizes={portrait:[720,1280],square:[900,900],landscape:[1280,720]};
+let composedAd=null;const imageCache=new Map(),ratioSizes={portrait:[720,1280],square:[900,900],landscape:[1280,720]};
 function setStatus(s){$("status").textContent=s}
 function resizeStage(){const [w,h]=ratioSizes[$("ratio").value];canvas.width=w;canvas.height=h;drawScene()}
 $("ratio").addEventListener("change",resizeStage);
@@ -11,7 +11,7 @@ function makeScenes(){const b=analyzeBrief($("prompt").value),photos=assets.filt
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function getImage(asset){if(!asset)return null;if(!imageCache.has(asset.url)){const im=new Image();im.onload=()=>{if(scenes.length)drawScene(phase)};im.src=asset.url;imageCache.set(asset.url,im)}return imageCache.get(asset.url)}
 function rounded(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
-function drawScene(t=phase){const w=canvas.width,h=canvas.height,s=scenes[sceneIndex],style=$("style").value,light=style==="soft"||style==="minimal";let g=ctx.createLinearGradient(0,0,w,h);if(style==="luxury"){g.addColorStop(0,"#090b12");g.addColorStop(.55,"#25202a");g.addColorStop(1,"#74502e")}else if(style==="soft"){g.addColorStop(0,"#f6e5ed");g.addColorStop(1,"#98718d")}else if(style==="bold"){g.addColorStop(0,"#081c32");g.addColorStop(1,"#a02c58")}else{g.addColorStop(0,"#eef0f5");g.addColorStop(1,"#9ba7b7")}ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+function drawScene(t=phase){if(composedAd){drawAdComposition(composedAd.background,composedAd.product,composedAd.brief);return}const w=canvas.width,h=canvas.height,s=scenes[sceneIndex],style=$("style").value,light=style==="soft"||style==="minimal";let g=ctx.createLinearGradient(0,0,w,h);if(style==="luxury"){g.addColorStop(0,"#090b12");g.addColorStop(.55,"#25202a");g.addColorStop(1,"#74502e")}else if(style==="soft"){g.addColorStop(0,"#f6e5ed");g.addColorStop(1,"#98718d")}else if(style==="bold"){g.addColorStop(0,"#081c32");g.addColorStop(1,"#a02c58")}else{g.addColorStop(0,"#eef0f5");g.addColorStop(1,"#9ba7b7")}ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
 if(s?.asset){const im=getImage(s.asset);if(im?.complete&&im.naturalWidth){const scale=Math.max(w/im.width,h/im.height)*(1.03+.055*(.5+.5*Math.sin(t*1.1))),iw=im.width*scale,ih=im.height*scale,pan=Math.sin(t*.55)*w*.025;ctx.save();ctx.beginPath();ctx.rect(0,0,w,h);ctx.clip();ctx.drawImage(im,(w-iw)/2+pan,(h-ih)/2,iw,ih);ctx.restore()}}
 const overlay=ctx.createLinearGradient(0,0,w,h);overlay.addColorStop(0,"rgba(4,6,12,.12)");overlay.addColorStop(1,"rgba(4,6,12,.72)");ctx.fillStyle=overlay;ctx.fillRect(0,0,w,h);
 const ink=light?"#fff":"#fff",accent=style==="luxury"?"#e9c98e":style==="soft"?"#ffe6f1":"#bce7ff",pad=w*.085;
@@ -74,7 +74,7 @@ async function generateRealAd(){
   const response=await fetch(url,{mode:"cors",cache:"no-store"});if(!response.ok)throw new Error("محرك الصور أعاد HTTP "+response.status);
   const blob=await response.blob();if(!blob.type.startsWith("image/"))throw new Error("محرك الصور لم يُرجع صورة صالحة.");
   const bgUrl=URL.createObjectURL(blob),bg=await loadImage(bgUrl),product=await loadImage(productAsset.url);
-  drawAdComposition(bg,product,brief);
+  composedAd={background:bg,product,brief};drawAdComposition(bg,product,brief);
   scenes=[{title:brief.headline,product:brief.product,benefits:brief.benefits,asset:null,sub:"إعلان بصري مركّب",action:brief.action}];sceneIndex=0;phase=0;
   $("sceneLabel").textContent="المشهد 1 / 1";$("aiResult").innerHTML="<b>تم إنشاء تصميم إعلاني بصري جديد.</b><br><b>المنتج:</b> "+escapeHtml(brief.product)+"<br><b>التكوين:</b> خلفية مولّدة + صورة منتجك الأصلية + عناصر الحملة.";
   projectNames.unshift(brief.product.slice(0,42));$("projectList").innerHTML=projectNames.map(x=>"<div>✦ "+escapeHtml(x)+"</div>").join("");try{localStorage.setItem("acs_projects",JSON.stringify(projectNames))}catch{}
