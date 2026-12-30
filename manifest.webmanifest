@@ -1,11 +1,12 @@
 {
-  "name": "AI Creative Studio",
-  "short_name": "Creative Studio",
+  "name": "Planivo — خطّط يومك",
+  "short_name": "Planivo",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#10121a",
-  "theme_color": "#10121a",
-  "description": "استوديو صناعة المحتوى المرئي",
+  "background_color": "#f5f6fa",
+  "theme_color": "#101827",
+  "lang": "ar",
+  "dir": "rtl",
   "icons": [
     {
       "src": "icon.svg",
